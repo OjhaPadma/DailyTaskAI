@@ -1,6 +1,8 @@
-# taskflow_ai
+# DailyTaskAI
 
-A new Flutter project.
+AI-native productivity app that helps you define goals, break them into actionable tasks, and receive intelligent schedule recommendations.
+
+> Plan smarter. Achieve more. Let AI optimize your day.
 
 ## Getting Started
 
