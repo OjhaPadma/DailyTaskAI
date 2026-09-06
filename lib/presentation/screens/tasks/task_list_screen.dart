@@ -1,28 +1,42 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/route_paths.dart';
+import '../../providers/auth_providers.dart';
 
-class TaskListScreen extends StatelessWidget {
+class TaskListScreen extends ConsumerWidget {
   const TaskListScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(authNotifierProvider).valueOrNull;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('AddTask')),
+      appBar: AppBar(
+        title: const Text('Tasks'),
+        actions: [
+          TextButton(
+            onPressed: () => ref.read(authNotifierProvider.notifier).signOut(),
+            child: const Text('Sign out'),
+          ),
+        ],
+      ),
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('TaskListScreen placeholder'),
+            Text(user?.email ?? 'Signed in'),
+            const SizedBox(height: 8),
+            const Text('Task list placeholder'),
             const SizedBox(height: 16),
             FilledButton(
-              onPressed: () => context.go('/'),
-              child: const Text('Continue (stub)'),
+              onPressed: () => context.go(RoutePaths.addTask),
+              child: const Text('Add task'),
             ),
             TextButton(
-              onPressed: () => context.go(RoutePaths.signup),
-              child: const Text(' Task List'),
+              onPressed: () => context.go(RoutePaths.completedTasks),
+              child: const Text('Completed tasks'),
             ),
           ],
         ),
