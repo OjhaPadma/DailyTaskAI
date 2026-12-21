@@ -8,13 +8,17 @@ on:
 jobs:
   analyze-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
       - run: flutter pub get
-      - run: dart run build_runner build --delete-conflicting-outputs
+      # build_runner is not run here: riverpod_generator 2.x pins analyzer 7, which
+      # hangs on the Dart 3.14 SDK. The generated *.g.dart files are committed, so
+      # analyze and test don't need it. Regenerate locally after upgrading to
+      # riverpod_generator 3.
       - run: dart format --set-exit-if-changed .
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
