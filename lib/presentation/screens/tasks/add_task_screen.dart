@@ -9,20 +9,16 @@ class AddTaskScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('AddTask')),
+      appBar: AppBar(title: const Text('Add task')),
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('AddTask placeholder'),
+            const Text('Add task placeholder'),
             const SizedBox(height: 16),
-            FilledButton(
-              onPressed: () => context.go('/'),
-              child: const Text('Continue (stub)'),
-            ),
             TextButton(
-              onPressed: () => context.go(RoutePaths.signup),
-              child: const Text('Add Task'),
+              onPressed: () => context.go(RoutePaths.home),
+              child: const Text('Back to tasks'),
             ),
           ],
         ),

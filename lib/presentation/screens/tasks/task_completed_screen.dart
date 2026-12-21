@@ -1,26 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/constants/route_paths.dart';
+
 class TaskCompletedScreen extends StatelessWidget {
   const TaskCompletedScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('TaskCompletedScreen')),
+      appBar: AppBar(title: const Text('Completed')),
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('TaskCompletedScreen placeholder'),
+            const Text('Completed tasks placeholder'),
             const SizedBox(height: 16),
-            FilledButton(
-              onPressed: () => context.go('/'),
-              child: const Text('Continue (stub)'),
-            ),
             TextButton(
-              onPressed: () => context.go('/signup'),
-              child: const Text('TaskCompleted'),
+              onPressed: () => context.go(RoutePaths.home),
+              child: const Text('Back to tasks'),
             ),
           ],
         ),
